@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سایت شخصی من</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <button data-page="home">خانه</button>
+    <button data-page="ideas">ایده‌ها</button>
+    <button data-page="projects">پروژه‌ها</button>
+    <button data-page="planner">برنامه روزانه</button>
+    <button data-page="calendar">تقویم</button>
+  </nav>
+
+  <main>
+    <section id="home" class="page">
+      <h1>سلام! 👋</h1>
+      <p>این سایت شخصی منه.</p>
+    </section>
+
+    <section id="ideas" class="page">
+      <h1>ایده‌ها</h1>
+      <div class="add-row">
+        <input type="text" id="idea-input" placeholder="یک ایده بنویس...">
+        <button id="add-idea">افزودن</button>
+      </div>
+      <ul id="idea-list"></ul>
+    </section>
+
+    <section id="projects" class="page">
+      <h1>پروژه‌ها</h1>
+      <p>به‌زودی...</p>
+    </section>
+
+    <section id="planner" class="page">
+      <h1>برنامه روزانه</h1>
+      <p>به‌زودی...</p>
+    </section>
+
+    <section id="calendar" class="page">
+      <h1>تقویم</h1>
+      <p>به‌زودی...</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
