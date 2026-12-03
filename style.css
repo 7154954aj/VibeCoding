@@ -1,34 +1,86 @@
+/* ===== رنگ‌ها: همه‌ی رنگ‌های سایت فقط از اینجا میان ===== */
+:root {
+  --bg: #FAF6F0;
+  --surface: #FFFDF9;
+  --text: #2D241C;
+  --muted: #7A6A5B;
+  --accent: #C2603A;
+  --on-accent: #FFFFFF;
+  --border: #EBE0D2;
+  --done: #5B8C5A;
+  --danger: #C0392B;
+  --radius: 12px;
+}
+
+/* تم تیره: فقط مقدار رنگ‌ها عوض می‌شه */
+[data-theme="dark"] {
+  --bg: #1A1511;
+  --surface: #241D17;
+  --text: #F3EAE0;
+  --muted: #B09F8D;
+  --accent: #E38A63;
+  --on-accent: #1A1511;
+  --border: #3A2F26;
+  --done: #8FC08E;
+  --danger: #E57373;
+}
+
+/* ===== پایه ===== */
+* { box-sizing: border-box; }
+
 body {
   font-family: Tahoma, Arial, sans-serif;
   margin: 0;
-  background: #f4f4f8;
-  color: #222;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
 }
 
+h1 { font-size: 26px; margin: 0 0 8px; }
+h2 { font-size: 16px; margin: 0; }
+
+.muted { color: var(--muted); margin: 0 0 20px; }
+.empty { color: var(--muted); font-size: 14px; margin: 0; }
+
+/* ===== منو ===== */
 nav {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 8px;
-  padding: 12px;
-  background: #3b3b98;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
 }
 
 nav button {
-  padding: 8px 16px;
+  padding: 8px 14px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
-  color: white;
+  color: var(--muted);
   cursor: pointer;
   font-size: 15px;
+  font-family: inherit;
+  white-space: nowrap;
 }
 
-nav button.active,
-nav button:hover {
-  background: rgba(255, 255, 255, 0.25);
+nav button:hover { color: var(--text); }
+
+nav button.active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
+/* ===== چیدمان صفحه‌ها ===== */
 main {
-  max-width: 700px;
+  max-width: 900px;
   margin: 24px auto;
   padding: 0 16px;
 }
@@ -36,46 +88,135 @@ main {
 .page { display: none; }
 .page.active { display: block; }
 
+/* ===== داشبورد خانه ===== */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.card:hover { border-color: var(--accent); }
+
+.card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.see-all { font-size: 13px; color: var(--accent); }
+
+.mini-list { list-style: none; padding: 0; margin: 0; }
+
+.mini-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.mini-list li:last-child { border-bottom: none; }
+
+/* ===== برچسب وضعیت ===== */
+.badge {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-new {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 15%, transparent);
+}
+.badge-thinking {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.badge-done {
+  color: var(--done);
+  background: color-mix(in srgb, var(--done) 15%, transparent);
+}
+
+/* ===== صفحه‌ی ایده‌ها ===== */
 .add-row {
   display: flex;
   gap: 8px;
-  margin-bottom: 16px;
+  margin: 16px 0;
 }
 
 .add-row input {
   flex: 1;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
   font-size: 15px;
+  font-family: inherit;
 }
+
+.add-row input:focus { outline: 2px solid var(--accent); }
 
 .add-row button {
   padding: 10px 18px;
   border: none;
-  border-radius: 6px;
-  background: #3b3b98;
-  color: white;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
   cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
 }
 
-ul { list-style: none; padding: 0; }
+#idea-list { list-style: none; padding: 0; margin: 0; }
 
-li {
+.idea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: white;
-  padding: 12px;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
   margin-bottom: 8px;
-  border-radius: 6px;
 }
 
-li button {
-  border: none;
-  background: #e74c3c;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
+.idea-info { display: flex; flex-direction: column; gap: 2px; }
+.idea-info small { color: var(--muted); font-size: 12px; }
+
+.idea-actions { display: flex; align-items: center; gap: 8px; }
+
+.idea select {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
 }
+
+.idea .delete {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.idea .delete:hover { color: var(--danger); }

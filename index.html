@@ -8,17 +8,42 @@
 </head>
 <body>
   <nav>
-    <button data-page="home">خانه</button>
-    <button data-page="ideas">ایده‌ها</button>
-    <button data-page="projects">پروژه‌ها</button>
-    <button data-page="planner">برنامه روزانه</button>
-    <button data-page="calendar">تقویم</button>
+    <div class="nav-links">
+      <button data-page="home">خانه</button>
+      <button data-page="ideas">ایده‌ها</button>
+      <button data-page="projects">پروژه‌ها</button>
+      <button data-page="planner">برنامه روزانه</button>
+      <button data-page="calendar">تقویم</button>
+    </div>
+    <button id="theme-toggle" aria-label="تغییر تم"></button>
   </nav>
 
   <main>
     <section id="home" class="page">
-      <h1>سلام! 👋</h1>
-      <p>این سایت شخصی منه.</p>
+      <h1>سلام 👋</h1>
+      <p class="muted">خلاصه‌ی وضعیت بخش‌های سایت</p>
+
+      <div class="dashboard">
+        <article class="card" data-go="ideas">
+          <header><h2>ایده‌ها</h2><span class="see-all">همه ←</span></header>
+          <ul id="home-ideas" class="mini-list"></ul>
+        </article>
+
+        <article class="card" data-go="calendar">
+          <header><h2>سه روز آینده</h2><span class="see-all">تقویم ←</span></header>
+          <p class="empty">به‌زودی...</p>
+        </article>
+
+        <article class="card" data-go="projects">
+          <header><h2>پروژه‌ها</h2><span class="see-all">همه ←</span></header>
+          <p class="empty">به‌زودی...</p>
+        </article>
+
+        <article class="card" data-go="planner">
+          <header><h2>برنامه امروز</h2><span class="see-all">برنامه ←</span></header>
+          <p class="empty">به‌زودی...</p>
+        </article>
+      </div>
     </section>
 
     <section id="ideas" class="page">
@@ -32,17 +57,17 @@
 
     <section id="projects" class="page">
       <h1>پروژه‌ها</h1>
-      <p>به‌زودی...</p>
+      <p class="empty">به‌زودی...</p>
     </section>
 
     <section id="planner" class="page">
       <h1>برنامه روزانه</h1>
-      <p>به‌زودی...</p>
+      <p class="empty">به‌زودی...</p>
     </section>
 
     <section id="calendar" class="page">
       <h1>تقویم</h1>
-      <p>به‌زودی...</p>
+      <p class="empty">به‌زودی...</p>
     </section>
   </main>
 
