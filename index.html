@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>سایت شخصی من</title>
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/ideas.css">
+  <link rel="stylesheet" href="css/projects.css">
 </head>
 <body>
   <nav>
@@ -35,8 +40,8 @@
         </article>
 
         <article class="card" data-go="projects">
-          <header><h2>پروژه‌ها</h2><span class="see-all">همه ←</span></header>
-          <p class="empty">به‌زودی...</p>
+          <header><h2>پروژه‌های فعال</h2><span class="see-all">همه ←</span></header>
+          <ul id="home-projects" class="mini-list"></ul>
         </article>
 
         <article class="card" data-go="planner">
@@ -52,12 +57,22 @@
         <input type="text" id="idea-input" placeholder="یک ایده بنویس...">
         <button id="add-idea">افزودن</button>
       </div>
-      <ul id="idea-list"></ul>
+      <ul id="idea-list" class="item-list"></ul>
     </section>
 
     <section id="projects" class="page">
       <h1>پروژه‌ها</h1>
-      <p class="empty">به‌زودی...</p>
+
+      <h2 class="section-title">پروژه‌های اصلی</h2>
+      <div class="add-row">
+        <input type="text" id="project-input" placeholder="نام یک پروژه‌ی اصلی...">
+        <button id="add-project">افزودن</button>
+      </div>
+      <ul id="project-list" class="item-list"></ul>
+
+      <h2 class="section-title">مینی‌پروژه‌ها</h2>
+      <p class="muted">ایده‌هایی که «در حال بررسی» یا «در حال انجام» هستن، خودکار اینجا میان.</p>
+      <ul id="mini-project-list" class="item-list"></ul>
     </section>
 
     <section id="planner" class="page">
@@ -71,6 +86,11 @@
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/ideas.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

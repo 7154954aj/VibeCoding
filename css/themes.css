@@ -1,0 +1,38 @@
+/* تم پیش‌فرض: شن گرم (روشن) */
+:root {
+  --bg: #FAF6F0;
+  --surface: #FFFDF9;
+  --text: #2D241C;
+  --muted: #7A6A5B;
+  --accent: #C2603A;
+  --on-accent: #FFFFFF;
+  --border: #EBE0D2;
+  --danger: #C0392B;
+
+  /* رنگ وضعیت‌ها */
+  --st-new: #7A6A5B;
+  --st-reviewing: #B8862B;
+  --st-doing: #C2603A;
+  --st-paused: #6B7F99;
+  --st-success: #5B8C5A;
+  --st-rejected: #B5483F;
+}
+
+/* شن گرم (تیره) */
+[data-theme="dark"] {
+  --bg: #1A1511;
+  --surface: #241D17;
+  --text: #F3EAE0;
+  --muted: #B09F8D;
+  --accent: #E38A63;
+  --on-accent: #1A1511;
+  --border: #3A2F26;
+  --danger: #E57373;
+
+  --st-new: #B09F8D;
+  --st-reviewing: #E0B25A;
+  --st-doing: #E38A63;
+  --st-paused: #8FA5C2;
+  --st-success: #8FC08E;
+  --st-rejected: #E57373;
+}
