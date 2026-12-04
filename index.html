@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/ideas.css">
   <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/settings.css">
 </head>
 <body>
   <nav>
@@ -19,6 +21,7 @@
       <button data-page="projects">پروژه‌ها</button>
       <button data-page="planner">برنامه روزانه</button>
       <button data-page="calendar">تقویم</button>
+      <button data-page="settings">تنظیمات</button>
     </div>
     <button id="theme-toggle" aria-label="تغییر تم"></button>
   </nav>
@@ -36,7 +39,7 @@
 
         <article class="card" data-go="calendar">
           <header><h2>سه روز آینده</h2><span class="see-all">تقویم ←</span></header>
-          <p class="empty">به‌زودی...</p>
+          <ul id="home-calendar" class="mini-list"></ul>
         </article>
 
         <article class="card" data-go="projects">
@@ -82,14 +85,52 @@
 
     <section id="calendar" class="page">
       <h1>تقویم</h1>
-      <p class="empty">به‌زودی...</p>
+
+      <div class="cal-header">
+        <button class="cal-btn" id="cal-prev">→ ماه قبل</button>
+        <div class="cal-title-box">
+          <span id="cal-title" class="cal-title"></span>
+          <button class="cal-btn" id="cal-today">امروز</button>
+        </div>
+        <button class="cal-btn" id="cal-next">ماه بعد ←</button>
+      </div>
+
+      <div id="cal-grid" class="cal-grid"></div>
+
+      <p class="muted legend">🎂 تولد · 🎉 مناسبت · 📝 توضیحات · روزهای قرمز: جمعه و تعطیلات رسمی</p>
+    </section>
+
+    <section id="settings" class="page">
+      <h1>تنظیمات</h1>
+
+      <h2 class="section-title">تولدها و مناسبت‌های شخصی</h2>
+      <p class="muted">این‌ها هر سال در همون روز شمسی روی تقویم نشون داده می‌شن.</p>
+
+      <div class="add-row">
+        <select id="ev-type"></select>
+        <input type="text" id="ev-title" placeholder="مثلاً: تولد مامان">
+        <select id="ev-month"></select>
+        <input type="number" id="ev-day" min="1" max="31" placeholder="روز">
+        <button id="ev-add">افزودن</button>
+      </div>
+      <p id="ev-error" class="form-error"></p>
+
+      <ul id="ev-list" class="item-list"></ul>
     </section>
   </main>
 
+  <dialog id="day-dialog">
+    <div id="day-dialog-body"></div>
+  </dialog>
+
   <script src="js/utils.js"></script>
   <script src="js/theme.js"></script>
+  <script src="js/persian-date.js"></script>
+  <script src="js/holidays.js"></script>
   <script src="js/ideas.js"></script>
   <script src="js/projects.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/calendar.js"></script>
   <script src="js/home.js"></script>
   <script src="js/app.js"></script>
 </body>

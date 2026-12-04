@@ -1,0 +1,23 @@
+#settings .add-row { flex-wrap: wrap; }
+
+#settings .add-row select,
+#settings .add-row input[type="number"] {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+#settings .add-row input[type="text"] { min-width: 180px; }
+
+#settings .add-row input[type="number"] { width: 80px; flex: none; }
+
+.form-error {
+  min-height: 18px;
+  margin: 0 0 8px;
+  color: var(--danger);
+  font-size: 13px;
+}

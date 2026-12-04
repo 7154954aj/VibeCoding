@@ -8,7 +8,8 @@
   --on-accent: #FFFFFF;
   --border: #EBE0D2;
   --danger: #C0392B;
-
+  --holiday: #C0392B;
+  --occasion: #B8862B;
   /* رنگ وضعیت‌ها */
   --st-new: #7A6A5B;
   --st-reviewing: #B8862B;
@@ -28,7 +29,8 @@
   --on-accent: #1A1511;
   --border: #3A2F26;
   --danger: #E57373;
-
+  --holiday: #E57373;
+  --occasion: #E0B25A;
   --st-new: #B09F8D;
   --st-reviewing: #E0B25A;
   --st-doing: #E38A63;
